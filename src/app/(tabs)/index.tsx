@@ -9,8 +9,6 @@ import { TypeChips } from '@/components/pokemon/type-chips';
 import { GridSkeleton } from '@/components/states/skeleton';
 import { ErrorState, StateView } from '@/components/states/state-view';
 import { AppText } from '@/components/ui/app-text';
-import { IconButton } from '@/components/ui/icon-button';
-import { icons } from '@/components/ui/icon';
 import { Pokeball } from '@/components/ui/pokeball';
 import { PressableScale } from '@/components/ui/pressable-scale';
 import { useTabScreenContent } from '@/components/ui/screen';
@@ -44,7 +42,7 @@ export default function Home() {
   const typesLoading = type !== null && types.isPending;
 
   const seeAll = () =>
-    router.navigate({ pathname: '/pokedex', params: { type: type ?? '', q: query, gen: '' } });
+    router.navigate({ pathname: '/pokedex', params: { type: type ?? '', q: query, gen: '', fav: '' } });
 
   let grid;
   if (species.isError) {
@@ -82,7 +80,6 @@ export default function Home() {
             Pokédex
           </AppText>
         </View>
-        <IconButton icon={icons.explore} label="Explore generations" onPress={() => router.navigate('/generations')} />
       </View>
 
       <SearchBar value={query} onChange={setQuery} />

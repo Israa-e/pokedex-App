@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/ui/app-text';
-import { Icon } from '@/components/ui/icon';
+import { Icon, icons } from '@/components/ui/icon';
 import { Pokeball } from '@/components/ui/pokeball';
 import { PressableScale } from '@/components/ui/pressable-scale';
 import { colors } from '@/theme/colors';
@@ -12,9 +12,11 @@ import { titleCase } from '@/utils/format';
 interface Props {
   selected: PokemonType | null;
   onSelect: (type: PokemonType | null) => void;
+  /** Adds a Favorites chip, which combines with the selected type. */
+  favorites?: { selected: boolean; onToggle: () => void };
 }
 
-export function TypeChips({ selected, onSelect }: Props) {
+export function TypeChips({ selected, onSelect, favorites }: Props) {
   return (
     <ScrollView
       horizontal
@@ -22,6 +24,22 @@ export function TypeChips({ selected, onSelect }: Props) {
       keyboardShouldPersistTaps="handled"
       style={styles.scroll}
       contentContainerStyle={styles.content}>
+      {favorites && (
+        <PressableScale
+          accessibilityState={{ selected: favorites.selected }}
+          aria-pressed={favorites.selected}
+          onPress={favorites.onToggle}
+          style={[styles.chip, { backgroundColor: favorites.selected ? colors.ink : colors.coralSoft }]}>
+          <Icon
+            name={favorites.selected ? icons.heartFilled : icons.heart}
+            size={16}
+            color={favorites.selected ? colors.surface : colors.coralDeep}
+          />
+          <AppText variant="labelLg" color={favorites.selected ? colors.surface : colors.ink}>
+            Favorites
+          </AppText>
+        </PressableScale>
+      )}
       {([null, ...POKEMON_TYPES] as const).map((type) => {
         const active = type === selected;
         const color = active ? colors.surface : colors.ink;

@@ -9,9 +9,9 @@ import { GridSkeleton } from '@/components/states/skeleton';
 import { ErrorState, StateView } from '@/components/states/state-view';
 import { AppText } from '@/components/ui/app-text';
 import { Icon, icons } from '@/components/ui/icon';
-import { IconButton } from '@/components/ui/icon-button';
 import { PressableScale } from '@/components/ui/pressable-scale';
 import { useTabScreenContent } from '@/components/ui/screen';
+import { useFavorites } from '@/context/favorites';
 import { useGrid } from '@/hooks/use-layout';
 import { useSpeciesIndex, useTypeIndex } from '@/hooks/use-pokemon-list';
 import { colors } from '@/theme/colors';
@@ -21,9 +21,11 @@ import { findGeneration } from '@/utils/generations';
 import { matchesQuery } from '@/utils/search';
 
 export default function Pokedex() {
-  const params = useLocalSearchParams<{ type?: string; gen?: string; q?: string }>();
+  const params = useLocalSearchParams<{ type?: string; gen?: string; q?: string; fav?: string }>();
   const type = isPokemonType(params.type) ? params.type : null;
   const generation = findGeneration(Number(params.gen));
+  const onlyFavorites = params.fav === '1';
+  const favorites = useFavorites();
 
   const [query, setQuery] = useState(params.q ?? '');
   // Take over a query passed in by another screen.
@@ -42,27 +44,32 @@ export default function Pokedex() {
     () =>
       (species.data ?? []).filter(
         (p) =>
+          (!onlyFavorites || favorites.ids.has(p.id)) &&
           (!generation || (p.id >= generation.first && p.id <= generation.last)) &&
           (!type || types.typesById.get(p.id)?.includes(type)) &&
           matchesQuery(p, query),
       ),
-    [species.data, types.typesById, generation, type, query],
+    [species.data, types.typesById, generation, type, query, onlyFavorites, favorites.ids],
   );
 
-  const loading = species.isPending || (type !== null && types.isPending);
+  const loading =
+    species.isPending || (type !== null && types.isPending) || (onlyFavorites && !favorites.ready);
   const typeError = type !== null && types.failed > 0;
 
   const header = (
     <View style={styles.header}>
-      <View style={styles.titleRow}>
-        <View style={styles.side} />
-        <AppText variant="headlineLg" accessibilityRole="header" style={styles.title}>
-          Pokédex
-        </AppText>
-        <IconButton icon={icons.grid} label="Generations" onPress={() => router.navigate('/generations')} />
-      </View>
+      <AppText variant="headlineLg" accessibilityRole="header" style={styles.title}>
+        Pokédex
+      </AppText>
       <SearchBar value={query} onChange={setQuery} />
-      <TypeChips selected={type} onSelect={(next) => router.setParams({ type: next ?? '' })} />
+      <TypeChips
+        selected={type}
+        onSelect={(next) => router.setParams({ type: next ?? '' })}
+        favorites={{
+          selected: onlyFavorites,
+          onToggle: () => router.setParams({ fav: onlyFavorites ? '' : '1' }),
+        }}
+      />
       {generation && (
         <PressableScale
           accessibilityLabel={`Remove generation ${generation.roman} filter`}
@@ -96,6 +103,8 @@ export default function Pokedex() {
     empty = <GridSkeleton itemWidth={itemWidth} count={columns * 3} />;
   } else if (typeError) {
     empty = <ErrorState message="Couldn't load Pokémon types." onRetry={types.refetchFailed} />;
+  } else if (onlyFavorites && favorites.ids.size === 0) {
+    empty = <StateView title="No favorites yet" message="Tap the heart on any Pokémon to save it here." />;
   } else {
     empty = <StateView title="No Pokémon found" message="Try another name, number or filter." />;
   }
@@ -126,9 +135,7 @@ const styles = StyleSheet.create({
   content: { gap: spacing.md },
   row: { gap: spacing.md },
   header: { gap: spacing.md },
-  titleRow: { flexDirection: 'row', alignItems: 'center' },
-  side: { width: MIN_TOUCH },
-  title: { flex: 1, textAlign: 'center' },
+  title: { textAlign: 'center' },
   filter: {
     flexDirection: 'row',
     alignSelf: 'flex-start',

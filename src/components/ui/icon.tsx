@@ -13,7 +13,6 @@ export const icons = {
   // Material Symbols has one outline glyph; the filled state is shown with colour and background.
   heartFilled: define('heart.fill', 'favorite'),
   star: define('star.fill', 'star'),
-  explore: define('safari', 'explore'),
   home: define('house.fill', 'home'),
   grid: define('square.grid.2x2.fill', 'grid_view'),
   error: define('exclamationmark.triangle', 'warning'),

@@ -24,7 +24,7 @@ export function GenerationCard({ generation, width }: { generation: Generation; 
       accessibilityRole="link"
       accessibilityLabel={`Generation ${generation.roman}, ${generation.region}`}
       onPress={() =>
-        router.navigate({ pathname: '/pokedex', params: { gen: String(generation.id), type: '', q: '' } })
+        router.navigate({ pathname: '/pokedex', params: { gen: String(generation.id), type: '', q: '', fav: '' } })
       }
       style={[styles.card, { width, backgroundColor: background }]}>
       <View style={styles.titles}>
