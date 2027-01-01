@@ -1,7 +1,19 @@
 # Pokédex
 
 A collectible-card style Pokédex built with Expo (SDK 58) and Expo Router, using data from
-[PokéAPI](https://pokeapi.co). The design reference is in [`design/`](design).
+[PokéAPI](https://pokeapi.co).
+
+## Screens
+
+| Home | Pokédex | Details |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.png" width="240" alt="Home screen"> | <img src="docs/screenshots/pokedex.png" width="240" alt="Pokédex screen"> | <img src="docs/screenshots/details.png" width="240" alt="Details screen"> |
+| Search, featured Pokémon and browse by type | All Pokémon, with search, type and favorite filters | About, stats and evolution |
+
+| Generations | Favorites |
+|:---:|:---:|
+| <img src="docs/screenshots/generations.png" width="240" alt="Generations screen"> | <img src="docs/screenshots/favorites.png" width="240" alt="Favorites screen"> |
+| Nine generations, each opening a filtered Pokédex | Saved Pokémon, kept after restarting the app |
 
 ## Run
 
