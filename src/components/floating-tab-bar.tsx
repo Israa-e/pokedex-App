@@ -17,6 +17,7 @@ const ITEMS: Record<string, { label: string; icon?: (typeof icons)[keyof typeof 
   index: { label: 'Home', icon: icons.home },
   pokedex: { label: 'Pokédex' },
   generations: { label: 'Generations', icon: icons.grid },
+  favorites: { label: 'Favorites', icon: icons.heart },
 };
 
 /** True while the on-screen keyboard is open, so the bar doesn't float on top of it. */
@@ -37,6 +38,8 @@ export function FloatingTabBar({ state, emitter, navigateToTab }: TabBarProps) {
   const { offset } = useTabBarLayout();
   const { width } = useWindowDimensions();
   const narrow = width < 360;
+  // Four labelled items don't fit on a phone, so only the selected one shows its label.
+  const allLabels = width >= 430 + spacing.page * 2;
   const keyboardVisible = useKeyboardVisible();
   if (keyboardVisible) return null;
   return (
@@ -60,12 +63,16 @@ export function FloatingTabBar({ state, emitter, navigateToTab }: TabBarProps) {
               }}
               style={[styles.item, focused && styles.itemFocused]}>
               {item.icon ? <Icon name={item.icon} size={17} color={color} /> : <Pokeball size={16} />}
-              <AppText variant="labelSm" color={color} numberOfLines={1}
-                // Three labels only fit larger text on wide screens; screen readers get the full label.
-                maxFontSizeMultiplier={width < 400 ? 1 : 1.15}
-                style={styles.label}>
-                {item.label}
-              </AppText>
+              {(focused || allLabels) && (
+                <AppText
+                  variant="labelSm"
+                  color={color}
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={1.15}
+                  style={styles.label}>
+                  {item.label}
+                </AppText>
+              )}
             </PressableScale>
           );
         })}
@@ -86,7 +93,7 @@ const styles = StyleSheet.create({
   label: { flexShrink: 1 },
   bar: {
     width: '100%',
-    maxWidth: 384,
+    maxWidth: 440,
     height: TAB_BAR_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
@@ -98,6 +105,8 @@ const styles = StyleSheet.create({
   },
   item: {
     minHeight: MIN_TOUCH,
+    minWidth: MIN_TOUCH,
+    justifyContent: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,

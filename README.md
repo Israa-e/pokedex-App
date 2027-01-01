@@ -21,7 +21,7 @@ npx expo lint
 
 | Path | Contents |
 |---|---|
-| `src/app/(tabs)` | Home, Pokédex and Generations tabs |
+| `src/app/(tabs)` | Home, Pokédex, Generations and Favorites tabs |
 | `src/app/pokemon/[name].tsx` | Pokémon details (name or number) |
 | `src/api`, `src/hooks` | PokéAPI client and cached queries |
 | `src/components` | Shared UI |

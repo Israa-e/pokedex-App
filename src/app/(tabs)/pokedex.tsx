@@ -37,7 +37,7 @@ export default function Pokedex() {
 
   const species = useSpeciesIndex();
   const types = useTypeIndex();
-  const { columns, itemWidth } = useGrid();
+  const { columns, itemWidth, onLayout } = useGrid();
   const content = useTabScreenContent();
 
   const results = useMemo(
@@ -57,7 +57,7 @@ export default function Pokedex() {
   const typeError = type !== null && types.failed > 0;
 
   const header = (
-    <View style={styles.header}>
+    <View style={styles.header} onLayout={onLayout}>
       <AppText variant="headlineLg" accessibilityRole="header" style={styles.title}>
         Pokédex
       </AppText>

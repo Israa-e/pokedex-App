@@ -28,7 +28,7 @@ export default function Home() {
   const [type, setType] = useState<PokemonType | null>(null);
   const species = useSpeciesIndex();
   const types = useTypeIndex();
-  const { itemWidth } = useGrid();
+  const { itemWidth, onLayout } = useGrid();
   const compact = useWindowDimensions().width < 375;
   const content = useTabScreenContent();
   const searching = query.trim() !== '';
@@ -101,7 +101,7 @@ export default function Home() {
         <TypeChips selected={type} onSelect={setType} />
       </View>
 
-      {grid}
+      <View onLayout={onLayout}>{grid}</View>
     </ScrollView>
   );
 }

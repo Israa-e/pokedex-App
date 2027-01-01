@@ -15,6 +15,7 @@ export default function TabsLayout() {
         <Tabs.Screen name="index" options={{ title: 'Home' }} />
         <Tabs.Screen name="pokedex" options={{ title: 'Pokédex' }} />
         <Tabs.Screen name="generations" options={{ title: 'Generations' }} />
+        <Tabs.Screen name="favorites" options={{ title: 'Favorites' }} />
       </Tabs>
       {/* Keeps scrolled content from showing behind the status bar. */}
       <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: top, backgroundColor: colors.canvas }} />
